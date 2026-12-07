@@ -35,6 +35,7 @@
       margin: 20px 0;
       color: #111;
     }
+    h2::after { content: ""; display: block; width: 44px; height: 3px; background: #FFE600; margin-top: 9px; border-radius: 2px; }
     p { margin-block: 0.5em 0.3em; margin-inline: 0; line-height: 1.6; }
     a { color: #1a6fa8; text-decoration: none; }
     a:hover { text-decoration: underline; }
@@ -107,9 +108,13 @@
     .button.grey:hover { background-color: #bbb; }
 
     /* Papers */
-    .paper-entry { margin-bottom: 30px; padding-left: 32px; }
-    .paper-entry + .paper-entry { border-top: 1px solid #ececec; padding-top: 30px; }
-    .paper-number { font-family: Georgia, serif; font-weight: 600; font-size: 15px; color: #111; display: inline-block; width: 32px; margin-left: -32px; }
+    .paper-entry { position: relative; isolation: isolate; padding: 18px 22px 18px 52px; margin-bottom: 20px; }
+    .paper-entry::after { content: ""; position: absolute; z-index: -1; left: 32px; right: 0; top: 0; bottom: 0; border-radius: 10px; transition: background .15s, box-shadow .15s; }
+    .paper-entry::before { content: ""; position: absolute; left: 35px; top: 12px; bottom: 12px; width: 3px; border-radius: 2px; background: #e2e6ec; transition: background .15s; }
+    .paper-entry:hover::after { background: #f8fafc; box-shadow: 0 0 0 1px #e3e8ef, 0 1px 4px rgba(15,23,42,.06); }
+    .paper-entry:hover::before { background: #FFE600; }
+    .paper-entry + .paper-entry { border-top: none; }
+    .paper-number { font-family: Georgia, serif; font-weight: 600; font-size: 15px; color: #111; display: inline-block; width: 52px; margin-left: -52px; }
     .paper-new { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #fff; background: #00356B; border-radius: 3px; padding: 2px 6px 1px; margin-right: 4px; vertical-align: 2px; line-height: 1.3; }
     .paper-title { font-size: 16.5px; font-weight: 600; color: rgb(0, 53, 107); }
     .paper-title a { color: rgb(0, 53, 107); }
@@ -133,6 +138,18 @@
     .award-list > span { display: block; }
     .buttonbar { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 14px; margin-left: 28px; }
     .paper-entry .buttonbar { margin-left: 0; }
+    .paper-entry a.button::after { content: "\2197"; font-size: 0.8em; margin-left: 5px; }
+    .paper-status { display: inline-block; font-size: 12.5px; line-height: 1.4; color: #555; background: #f2f3f5; border: 1px solid #e1e4e8; border-radius: 999px; padding: 1px 10px; margin-left: 3px; vertical-align: 1px; white-space: nowrap; }
+    .paper-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .pill-award { display: inline-block; font-size: 13.5px; line-height: 1.4; color: #5e4a00; background: #FFFBE6; border: 1px solid #F1DD86; border-radius: 6px; padding: 3px 10px; }
+    .pill-award::before { content: "\2605"; color: #D9AE00; font-size: 12px; margin-right: 6px; }
+    .pill-award a { color: inherit; text-decoration: underline; text-decoration-color: #E6CB5C; text-underline-offset: 2px; }
+    .paper-toggles { display: flex; flex-wrap: wrap; margin-top: 12px; }
+    .paper-toggles summary { font-size: 14px; font-weight: 600; color: #555; margin-right: 20px; }
+    .paper-toggles summary::before { content: "+"; display: inline-block; width: 0.9em; color: #00356B; font-weight: 700; font-size: 15px; }
+    .paper-toggles details[open] > summary::before { content: "\2212"; }
+    .paper-toggles summary:hover { color: #00356B; }
+    .paper-toggles .popup { flex: 0 0 100%; }
 
     /* Abstract toggle */
     details { display: contents; }
@@ -204,6 +221,10 @@
       #contact-text { display: block; min-height: 0; }
       .contact-buttons { margin-top: 12px; }
       .popup { padding-right: 0; }
+      .paper-entry { padding: 14px 4px 14px 44px; }
+      .paper-number { width: 44px; margin-left: -44px; }
+      .paper-entry::before { left: 30px; }
+      .paper-entry::after { left: 27px; }
       .subtitle-inst { margin-bottom: 26px; }
       .bio-text { margin-bottom: 26px; }
     }
@@ -260,7 +281,7 @@
   <!-- 1. Fed MBS Purchases and Local House Prices -->
   <div class="paper-entry">
     <span class="paper-number">[1]</span><span class="paper-new">New</span> <span class="paper-title">"From Liberty Street to Main Street: The Fed’s MBS Purchases and Local House Prices"</span>
-    <div class="paper-authors">with <a href="https://u.osu.edu/ben-david.1/" target="_blank">Itzhak Ben-David</a>, <a href="https://scholar.google.com/citations?user=kE9RJbUAAAAJ&amp;hl=en" target="_blank">Pascal Towbin</a>, <a href="https://sebastianweber.weebly.com/" target="_blank">Sebastian Weber</a>, and <a href="https://www.cynthia-yin.com/" target="_blank">Cynthia Yin</a>, 2026 (draft available upon request)</div>
+    <div class="paper-authors">with <a href="https://u.osu.edu/ben-david.1/" target="_blank">Itzhak Ben-David</a>, <a href="https://scholar.google.com/citations?user=kE9RJbUAAAAJ&amp;hl=en" target="_blank">Pascal Towbin</a>, <a href="https://sebastianweber.weebly.com/" target="_blank">Sebastian Weber</a>, and <a href="https://www.cynthia-yin.com/" target="_blank">Cynthia Yin</a>, 2026 <span class="paper-status">Draft available upon request</span></div>
     <span class="paper-finding">When the Fed buys more agency MBS, house prices grow faster in neighborhoods more exposed to agency mortgage finance.</span>
   </div>
 
@@ -268,21 +289,26 @@
   <div class="paper-entry">
     <span class="paper-number">[2]</span><span class="paper-title"><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7379858" target="_blank">"Housing Duration and Interest Rates: Evidence from Reaching-for-Income Investors"</a></span><span class="paper-year">, 2025</span>
     <span class="paper-finding">Unlike bonds, short-duration housing is more sensitive to rates, because income-seeking investors chase its higher rental yields.</span>
-    <div class="paper-indent"><em>Selected Conferences:</em> 21st Annual Olin Finance Conference at WashU (2025), 2025 Bank of Canada Graduate Student Paper Award Workshop, NFA (2025), UEA (2025), AFA PhD poster session (2026), USC PhD conference (2025).</div>
-    <div class="paper-indent"><em>Awards:</em> <span class="award-list">
-      <span>Canadian Securities Institute Research Foundation PhD Award</span>
-      <span><a href="https://www.bankofcanada.ca/research/research-paper-awards/" target="_blank">Bank of Canada Graduate Student Paper Award (2025)</a></span>
-      <span>Semi-finalist for the Best Paper Award at the 2025 FMA Annual Meeting</span>
-    </span></div>
+    <div class="paper-pills">
+      <span class="pill-award">Canadian Securities Institute Research Foundation PhD Award</span>
+      <span class="pill-award"><a href="https://www.bankofcanada.ca/research/research-paper-awards/" target="_blank">Bank of Canada Graduate Student Paper Award (2025)</a></span>
+      <span class="pill-award">Semi-finalist for the Best Paper Award at the 2025 FMA Annual Meeting</span>
+    </div>
     <div class="buttonbar">
-      <details>
-        <summary><span class="abstract-btn">Abstract</span></summary>
-        <p class="popup">
-          In fixed-income markets, long-duration assets are more sensitive to interest rate changes, and this principle is commonly assumed to extend to other asset classes. I show that the opposite holds in housing markets: short-duration properties are more, not less, sensitive to interest rate changes. Using data from the American Community Survey, I find that a one-percentage-point cut in interest rates raises house prices by 1.86 percentage points over two years. However, housing markets with a duration one standard deviation below the mean experience an additional 0.71-percentage-point price increase. I argue that this inversion arises from a discount-rate channel driven by "reaching-for-income" investors. Short-duration properties offer higher rental yields. After rate cuts, income-seeking investors disproportionately target high-yield, short-duration properties for investment, prioritizing near-term income over long-term returns. This behavior pushes up prices and lowers discount rates in short-duration markets, generating a non-parallel shift in the term structure of housing discount rates. These findings highlight investor preferences as an important driver of heterogeneity in housing market responses to interest rate changes.
-        </p>
-      </details>
       <a class="button" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7379858" target="_blank">SSRN</a>
       <a class="button" href="https://www.dropbox.com/scl/fi/vz2irqcdja31fs2j0lvx3/monetary_policy_and_housing_duration_internet_appendix.pdf?rlkey=gr8mdlb4vttngfo8pyvw5rzdm&st=0kkttv1v&dl=0" target="_blank">Internet Appendix</a>
+    </div>
+    <div class="paper-toggles">
+        <details>
+          <summary>Abstract</summary>
+          <p class="popup">
+            In fixed-income markets, long-duration assets are more sensitive to interest rate changes, and this principle is commonly assumed to extend to other asset classes. I show that the opposite holds in housing markets: short-duration properties are more, not less, sensitive to interest rate changes. Using data from the American Community Survey, I find that a one-percentage-point cut in interest rates raises house prices by 1.86 percentage points over two years. However, housing markets with a duration one standard deviation below the mean experience an additional 0.71-percentage-point price increase. I argue that this inversion arises from a discount-rate channel driven by "reaching-for-income" investors. Short-duration properties offer higher rental yields. After rate cuts, income-seeking investors disproportionately target high-yield, short-duration properties for investment, prioritizing near-term income over long-term returns. This behavior pushes up prices and lowers discount rates in short-duration markets, generating a non-parallel shift in the term structure of housing discount rates. These findings highlight investor preferences as an important driver of heterogeneity in housing market responses to interest rate changes.
+          </p>
+        </details>
+        <details>
+          <summary>Presentations</summary>
+          <p class="popup">21st Annual Olin Finance Conference at WashU (2025), 2025 Bank of Canada Graduate Student Paper Award Workshop, NFA (2025), UEA (2025), AFA PhD poster session (2026), USC PhD conference (2025).</p>
+        </details>
     </div>
   </div>
 
@@ -290,16 +316,23 @@
   <div class="paper-entry">
     <span class="paper-number">[3]</span><span class="paper-title"><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4536866" target="_blank">"Spatial Extrapolation in the Housing Market"</a></span><span class="paper-year">, 2024</span>
     <span class="paper-finding">Out-of-town homebuyers extrapolate from their hometown’s price growth, overpaying elsewhere and earning lower returns.</span>
-    <div class="paper-indent"><em>Selected Conferences:</em> NFA (2024), FMA (2024), AFA PhD Poster (2025 &amp; 2024), USC PhD conference (2024), AREUEA National Conference (2024), Finance Down Under Conference (2024), Eastern FA (2024), SWFA (2024), 22nd Macro Finance Society Workshop, NFA PhD session (2023).</div>
-    <div class="paper-indent"><em>Awards:</em> Best Doctoral Student Paper in SWFA (2024).</div>
+    <div class="paper-pills">
+      <span class="pill-award">Best Doctoral Student Paper in SWFA (2024)</span>
+    </div>
     <div class="buttonbar">
-      <details>
-        <summary><span class="abstract-btn">Abstract</span></summary>
-        <p class="popup">
-          This paper introduces "spatial extrapolation," a concept that refers to how economic expectations for one region are formed by extrapolating from the economic outcomes of another geographic area. We demonstrate this unique form of extrapolation by analyzing the purchasing behavior of out-of-town (OOT) homebuyers. Using data from approximately 3 million OOT housing transactions in the U.S. between 2002 and 2017, we find that a 50% increase in five-year hometown house prices leads OOT buyers to pay 2% more for OOT properties. The higher the hometown house price growth, the lower the realized returns and purchase discounts obtained by OOT buyers. To rule out the wealth effect, the paper designs two strategies. First, we classify renters, migrants, and second-home buyers to control the wealth increase from hometown properties. Second, we estimate geographic heterogeneity in extrapolative beliefs. We find that OOT buyers from higher extrapolation hometowns increase their purchase prices more after hometown house price growth. Overall, our research highlights the potential spillover effects of extrapolation into other asset markets and provides evidence that extrapolative expectations have broader effects than previously recognized.
-        </p>
-      </details>
       <a class="button" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4536866" target="_blank">SSRN</a>
+    </div>
+    <div class="paper-toggles">
+        <details>
+          <summary>Abstract</summary>
+          <p class="popup">
+            This paper introduces "spatial extrapolation," a concept that refers to how economic expectations for one region are formed by extrapolating from the economic outcomes of another geographic area. We demonstrate this unique form of extrapolation by analyzing the purchasing behavior of out-of-town (OOT) homebuyers. Using data from approximately 3 million OOT housing transactions in the U.S. between 2002 and 2017, we find that a 50% increase in five-year hometown house prices leads OOT buyers to pay 2% more for OOT properties. The higher the hometown house price growth, the lower the realized returns and purchase discounts obtained by OOT buyers. To rule out the wealth effect, the paper designs two strategies. First, we classify renters, migrants, and second-home buyers to control the wealth increase from hometown properties. Second, we estimate geographic heterogeneity in extrapolative beliefs. We find that OOT buyers from higher extrapolation hometowns increase their purchase prices more after hometown house price growth. Overall, our research highlights the potential spillover effects of extrapolation into other asset markets and provides evidence that extrapolative expectations have broader effects than previously recognized.
+          </p>
+        </details>
+        <details>
+          <summary>Presentations</summary>
+          <p class="popup">NFA (2024), FMA (2024), AFA PhD Poster (2025 &amp; 2024), USC PhD conference (2024), AREUEA National Conference (2024), Finance Down Under Conference (2024), Eastern FA (2024), SWFA (2024), 22nd Macro Finance Society Workshop, NFA PhD session (2023).</p>
+        </details>
     </div>
   </div>
 
@@ -308,16 +341,23 @@
     <span class="paper-number">[4]</span><span class="paper-title"><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4335860" target="_blank">"The Great Resignation was Caused by the Covid-19 Housing Boom"</a></span>
     <div class="paper-authors">with <a href="https://sites.google.com/site/jackfavilukis/home" target="_blank">Jack Favilukis</a>, 2023</div>
     <span class="paper-finding">The post-pandemic fall in older Americans’ labor force participation can be explained by gains in housing wealth.</span>
-    <div class="paper-indent"><em>Selected Conferences:</em> CICF (2023).</div>
-    <div class="paper-indent"><a href="https://bidenwhitehouse.archives.gov/wp-content/uploads/2023/03/ERP-2023.pdf" target="_blank">Cited in the 2023 Economic Report of the President published by the White House.</a></div>
+    <div class="paper-pills">
+      <span class="pill-award"><a href="https://bidenwhitehouse.archives.gov/wp-content/uploads/2023/03/ERP-2023.pdf" target="_blank">Cited in the 2023 Economic Report of the President</a></span>
+    </div>
     <div class="buttonbar">
-      <details>
-        <summary><span class="abstract-btn">Abstract</span></summary>
-        <p class="popup">
-          Following the Covid-19 pandemic, U.S. labor force participation declined significantly in 2020, slowly recovering in 2021 and 2022 — this has been referred to as the Great Resignation. The decline has been concentrated among older Americans. By 2022, the labor force participation of workers in their prime returned to its 2019 level, while older workers' participation continued to fall, responsible for almost the entire decline in the overall labor force participation rate. At the same time, the U.S. experienced large booms in both the equity and housing markets. We show that the Great Resignation among older workers can be fully explained by increases in housing wealth. MSAs with stronger house price growth tend to have lower participation rates, but only for homeowners around retirement age — a 65-year-old homeowner's unconditional participation rate of 44.8% falls to 43.9% if he experiences a 10% excess house price growth. A counterfactual shows that if housing returns in 2021 would have been equal to 2019 returns, there would have been no decline in the labor force participation of older Americans. To better understand these empirical findings, we build a life cycle model with realistic heterogeneity in wealth, income, and ownership status. We show that in response to a positive shock to house prices, owners reduce hours while renters increase hours, as in our empirical results.
-        </p>
-      </details>
       <a class="button" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4335860" target="_blank">SSRN</a>
+    </div>
+    <div class="paper-toggles">
+        <details>
+          <summary>Abstract</summary>
+          <p class="popup">
+            Following the Covid-19 pandemic, U.S. labor force participation declined significantly in 2020, slowly recovering in 2021 and 2022 — this has been referred to as the Great Resignation. The decline has been concentrated among older Americans. By 2022, the labor force participation of workers in their prime returned to its 2019 level, while older workers' participation continued to fall, responsible for almost the entire decline in the overall labor force participation rate. At the same time, the U.S. experienced large booms in both the equity and housing markets. We show that the Great Resignation among older workers can be fully explained by increases in housing wealth. MSAs with stronger house price growth tend to have lower participation rates, but only for homeowners around retirement age — a 65-year-old homeowner's unconditional participation rate of 44.8% falls to 43.9% if he experiences a 10% excess house price growth. A counterfactual shows that if housing returns in 2021 would have been equal to 2019 returns, there would have been no decline in the labor force participation of older Americans. To better understand these empirical findings, we build a life cycle model with realistic heterogeneity in wealth, income, and ownership status. We show that in response to a positive shock to house prices, owners reduce hours while renters increase hours, as in our empirical results.
+          </p>
+        </details>
+        <details>
+          <summary>Presentations</summary>
+          <p class="popup">CICF (2023).</p>
+        </details>
     </div>
   </div>
 
