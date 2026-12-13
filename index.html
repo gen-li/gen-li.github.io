@@ -105,7 +105,7 @@
     .paper-toggles summary:hover { color: #00356B; }
     .paper-toggles details::details-content { order: 1; }
     .paper-toggles details[open]::details-content { flex: 0 0 100%; }
-    .popup { order: 1; flex: 0 0 100%; display: block; max-width: 46em; margin: 10px 0 6px; font-size: 15px; color: #333; line-height: 1.65; }
+    .popup { order: 1; flex: 0 0 100%; display: block; margin: 10px 0 6px; font-size: 15px; color: #333; line-height: 1.65; text-align: justify; }
     .paper-toggles .popup::before { display: block; margin-bottom: 4px; font-size: 13px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: #6b6b6b; }
     .paper-toggles details:nth-of-type(1) .popup::before { content: "Abstract"; }
     .paper-toggles details:nth-of-type(2) .popup::before { content: "Presentations"; }
@@ -142,6 +142,7 @@
       .paper-entry:has(+ hr) { margin-bottom: -14px; }
       .paper-entry::before { left: 2px; }
       .contact-grid { grid-template-columns: 1fr; }
+      .popup { text-align: left; }
       h2 + .contact-grid { padding-top: 14px; }
     }
     @media (prefers-reduced-motion: reduce) {
