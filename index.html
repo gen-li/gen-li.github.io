@@ -43,6 +43,19 @@
 
     /* Layout */
     #container { margin: 50px; position: relative; }
+    html { scroll-behavior: smooth; }
+    h2[id] { scroll-margin-top: 72px; }
+    .site-nav { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; justify-content: space-between; height: 52px; margin: -50px 0 34px; background: #fff; box-shadow: 0 0 0 100vmax #fff, 0 1px 0 100vmax #e6e8eb; clip-path: inset(0 -100vmax -1px); }
+    .nav-name { font-weight: 700; font-size: 17px; color: #1e1e1e; opacity: 0; transition: opacity .2s; pointer-events: none; }
+    .site-nav.scrolled .nav-name { opacity: 1; pointer-events: auto; }
+    .nav-name:hover { text-decoration: none; }
+    .nav-links { display: flex; gap: 26px; }
+    .nav-links a { font-size: 15px; color: #555; padding: 15px 0 13px; border-bottom: 3px solid transparent; }
+    .nav-links a:hover { color: #00356B; text-decoration: none; }
+    .nav-links a.active { color: #00356B; border-bottom-color: #FFE600; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; font-size: 15.5px; line-height: 1.75; color: #444; }
+    .contact-name { font-size: 17px; font-weight: 600; color: #1e1e1e; margin-bottom: 4px; }
+    .contact-links a { display: block; width: fit-content; }
     #center {
       margin-left: max(6%, calc(50% - 530px));
       margin-right: max(6%, calc(50% - 530px));
@@ -209,6 +222,9 @@
 
     /* Teaching */
     .teaching-entry { margin-bottom: 18px; }
+    .teach-entry .teaching-title { font-size: 16.5px; font-weight: 600; color: #1e1e1e; margin-bottom: 0; }
+    .teach-meta { font-size: 15px; color: #666; margin-top: 3px; }
+    .teach-entry .teaching-detail { font-size: 15.3px; color: #333; margin-top: 8px; }
     .teaching-title { font-size: 16px; font-weight: 600; color: #1e1e1e; margin-bottom: 2px; }
     .teaching-detail { font-size: 16px; color: #555; margin: 1px 0; line-height: 1.6; }
 
@@ -218,6 +234,11 @@
     /* Mobile */
     @media screen and (max-width: 1099px) {
       #container { margin: 24px 18px; }
+      .site-nav { margin: -24px 0 26px; height: 46px; }
+      .nav-name { display: none; }
+      .nav-links { gap: 20px; }
+      .nav-links a { font-size: 14.5px; padding: 12px 0 10px; }
+      .contact-grid { grid-template-columns: 1fr; gap: 14px; }
       #center { margin-left: auto; margin-right: auto; width: 100%; max-width: 720px; }
       img#profile-photo { display: block; float: none; margin: 0 auto 22px; height: auto; width: 220px; }
       #contact-text { display: block; min-height: 0; }
@@ -231,9 +252,21 @@
     }
   </style>
 </head>
-<body>
+<body id="top">
 <div id="container">
 <div id="center">
+
+  <!-- NAV -->
+  <nav class="site-nav">
+    <a class="nav-name" href="#top">Gen Li</a>
+    <div class="nav-links">
+      <a href="#top" data-sec="top">About</a>
+      <a href="#research" data-sec="research">Research</a>
+      <a href="#teaching" data-sec="teaching">Teaching</a>
+      <a href="#contact-me" data-sec="contact-me">Contact</a>
+      <a href="https://www.dropbox.com/scl/fi/8wx56hkb26kos5yeolb52/Resume_GenLi_v2025.pdf?rlkey=zrmur5a9qgk3zonq09xv35z8f&dl=0" target="_blank">CV</a>
+    </div>
+  </nav>
 
   <!-- BIO -->
   <div id="contact">
@@ -277,7 +310,7 @@
   <hr>
 
   <!-- WORKING PAPERS -->
-  <h2>Working Papers</h2>
+  <h2 id="research">Working Papers</h2>
 
   <!-- 1. Fed MBS Purchases and Local House Prices -->
   <div class="paper-entry">
@@ -365,35 +398,54 @@
   <hr>
 
   <!-- TEACHING -->
-  <h2>Teaching</h2>
+  <h2 id="teaching">Teaching</h2>
 
-  <div class="teaching-entry">
+  <div class="paper-entry teach-entry">
     <div class="teaching-title">COMM 371 Investment Theory</div>
-    <div class="teaching-detail">University of British Columbia — Instructor, 2024W</div>
-    <div class="teaching-detail">Teaching evaluation: 4.8 / 5.0 (class size: 90)</div>
-    <div class="buttonbar" style="margin-top:7px;">
-      <a class="button" href="https://www.dropbox.com/scl/fi/o032cwws3hmdzv0s2xtlq/LI-Gen.pdf?rlkey=puu33rs0oxye5guaanpfp13ai&e=1&dl=0" target="_blank">UBC Paul Chwelos Teaching Excellence Award</a>
+    <div class="teach-meta">Instructor &middot; University of British Columbia &middot; 2024W</div>
+    <div class="teaching-detail">Undergraduate course, 90 students. Teaching evaluation 4.8 / 5.0.</div>
+    <div class="paper-pills">
+      <span class="pill-award"><a href="https://www.dropbox.com/scl/fi/o032cwws3hmdzv0s2xtlq/LI-Gen.pdf?rlkey=puu33rs0oxye5guaanpfp13ai&e=1&dl=0" target="_blank">UBC Paul Chwelos Teaching Excellence Award</a></span>
     </div>
   </div>
 
-  <div class="teaching-entry">
-    <div class="teaching-title">Guest Lecture — PhD Empirical Asset Pricing</div>
-    <div class="teaching-detail">University of British Columbia, 2024S</div>
+  <div class="paper-entry teach-entry">
+    <div class="teaching-title">PhD Empirical Asset Pricing</div>
+    <div class="teach-meta">Guest lecture &middot; University of British Columbia &middot; 2024S</div>
     <div class="teaching-detail">Taught frontier research in real estate finance.</div>
   </div>
 
-  <div class="teaching-entry">
-    <div class="teaching-title">Guest Lecture — COMM 374 Behavioral Finance</div>
-    <div class="teaching-detail">University of British Columbia, 2022W</div>
+  <div class="paper-entry teach-entry">
+    <div class="teaching-title">COMM 374 Behavioral Finance</div>
+    <div class="teach-meta">Guest lecture &middot; University of British Columbia &middot; 2022W</div>
     <div class="teaching-detail">Taught machine learning in finance at the undergraduate level.</div>
-    <div class="buttonbar" style="margin-top:7px;">
+    <div class="buttonbar">
       <a class="button" href="https://www.dropbox.com/scl/fi/qpup12mehxyrqblvxoopu/lecture16Machine2022_Gen_Final.pdf?rlkey=d8wyv4v8yawhoqog4y8xosyeu&st=cwvpap3s&dl=0" target="_blank">Slides</a>
     </div>
   </div>
 
   <hr>
 
-    <p class="site-footer"><span id="email-footer">genli [at] unsw.edu.au</span> &nbsp;&middot;&nbsp; Sydney, NSW, Australia</p>
+  <!-- CONTACT -->
+  <h2 id="contact-me">Contact</h2>
+  <div class="contact-grid">
+    <div>
+      <div class="contact-name">Gen Li</div>
+      <div>UNSW Business School</div>
+      <div>University of New South Wales</div>
+      <div>Sydney NSW 2052, Australia</div>
+    </div>
+    <div class="contact-links">
+      <a id="email-contact" href="#">genli [at] unsw.edu.au</a>
+      <a href="https://scholar.google.com/citations?user=WEfxcGIAAAAJ&hl=en" target="_blank">Google Scholar &rarr;</a>
+      <a href="https://www.dropbox.com/scl/fi/8wx56hkb26kos5yeolb52/Resume_GenLi_v2025.pdf?rlkey=zrmur5a9qgk3zonq09xv35z8f&dl=0" target="_blank">Download CV &rarr;</a>
+      <a href="https://github.com/gen-li" target="_blank">GitHub &rarr;</a>
+    </div>
+  </div>
+
+  <hr>
+
+    <p class="site-footer">&copy; 2026 Gen Li</p>
 
 </div>
 </div>
@@ -405,6 +457,24 @@
     if (link) { link.href = 'mailto:' + addr; }
     var foot = document.getElementById('email-footer');
     if (foot) { foot.textContent = addr; }
+    var ce = document.getElementById('email-contact');
+    if (ce) { ce.href = 'mailto:' + addr; ce.textContent = addr; }
+
+    var nav = document.querySelector('.site-nav');
+    var h1 = document.querySelector('h1');
+    var links = Array.prototype.slice.call(document.querySelectorAll('.nav-links a[data-sec]'));
+    var secs = ['research', 'teaching', 'contact-me'].map(function (id) { return document.getElementById(id); });
+    function onScroll() {
+      if (!nav) return;
+      var y = window.scrollY;
+      nav.classList.toggle('scrolled', h1 && h1.getBoundingClientRect().bottom < 52);
+      var cur = 'top';
+      secs.forEach(function (s) { if (s && s.getBoundingClientRect().top < 120) cur = s.id; });
+      if (window.innerHeight + y >= document.documentElement.scrollHeight - 4) cur = 'contact-me';
+      links.forEach(function (a) { a.classList.toggle('active', a.getAttribute('data-sec') === cur); });
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
   })();
 </script>
 
