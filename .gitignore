@@ -9,3 +9,5 @@ _site
 Gemfile.lock
 vendor
 
+# working files and scripts for the research map; not part of the site
+_map_build/
